@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maths(Arithmetic) - Calculation & Simplification Sheet</title>
+    
+    <!-- MATHJAX CONFIGURATION -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: #f3f4f6; color: #1f2937; margin: 0; padding: 20px; }
+        .quiz-container { max-width: 800px; margin: 0 auto; background: transparent; }
+        .quiz-header { text-align: center; margin-bottom: 30px; }
+        .quiz-header h1 { color: #111827; font-size: 28px; }
+        .question-card { background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05); }
+        .question-text { font-size: 18px; font-weight: 600; margin-top: 0; margin-bottom: 16px; line-height: 1.5; white-space: pre-wrap; overflow-x: auto; }
+        .exam-tag { color: #d97706; font-size: 14px; font-weight: 700; display: block; margin-top: 8px; background-color: #fef3c7; padding: 4px 8px; border-radius: 4px; display: inline-block; }
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        @media (max-width: 600px) { .options-grid { grid-template-columns: 1fr; } }
+        .option-btn { background-color: #f9fafb; border: 1px solid #e5e7eb; border-radius: 6px; padding: 14px 16px; font-size: 15px; cursor: pointer; text-align: left; transition: all 0.2s ease; color: #374151; overflow-x: auto; }
+        .option-btn:hover:not(:disabled) { background-color: #f3f4f6; border-color: #d1d5db; }
+        .option-btn:disabled { cursor: default; }
+        .option-btn.correct { background-color: #dcfce7; border-color: #86efac; color: #166534; }
+        .option-btn.wrong { background-color: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+        .subjective-box { width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 16px; box-sizing: border-box; background-color: #f9fafb; margin-top: 10px; }
+        .subjective-box:focus { outline: none; border-color: #2563eb; background-color: #fff; }
+        .feedback-box { margin-top: 16px; padding: 12px 16px; border-radius: 6px; background-color: #eff6ff; color: #1e3a8a; font-size: 14px; font-weight: 500; display: none; }
+        .submit-section { text-align: center; margin-top: 40px; margin-bottom: 60px; padding-top: 20px; border-top: 2px solid #e5e7eb; }
+        .submit-btn { background-color: #2563eb; color: #ffffff; border: none; border-radius: 8px; padding: 16px 32px; font-size: 18px; font-weight: bold; cursor: pointer; transition: background-color 0.3s ease; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+        .submit-btn:hover { background-color: #1d4ed8; }
+        .final-score-container { display: none; background-color: #10b981; color: white; padding: 20px; border-radius: 8px; font-size: 24px; font-weight: bold; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <div class="quiz-header">
+        <h1>Calculation & Simplification Sheet</h1>
+        <p style="color: #4b5563; font-size: 15px;">Note: Non-MCQ questions are provided with a text box for self-practice and do not count towards the final auto-graded score.</p>
+    </div>
+
+    <div id="quiz-list"></div>
+
+    <div class="submit-section">
+        <button class="submit-btn" id="submit-btn" onclick="showFinalScore()">Submit Quiz</button>
+        <div class="final-score-container" id="final-score-container">
+            Your Final Score: <span id="final-score">0</span> / <span id="total-score">0</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    const quizDataRaw = [
+        ["1. Convert these into fraction?<br>a) $0.\\overline{7}$<br>b) $0.\\overline{69}$<br>c) $0.\\overline{813}$<br>d) $0.7\\overline{4}$<br>e) $0.6\\overline{87}$<br>f) $0.51\\overline{7}$<br>g) $8.67\\overline{41}$"],
+        ["2. Express 0.41 as a vulgar fraction.", ["37/90", "41/90", "47/90", "31/90"], 1],
+        ["3. Convert it into vulgar fraction $0.58\\overline{7}$.", ["$\\frac{91}{165}$", "$\\frac{97}{165}$", "$\\frac{95}{167}$", "$\\frac{93}{167}$"], 1, "(CISF HCM 2023)"],
+        ["4. Find the fraction of $0.4686868...$", ["$\\frac{462}{990}$", "$\\frac{463}{990}$", "$\\frac{464}{990}$", "$\\frac{465}{990}$"], 2, "UP S.I. 13/11/2021 (Morning)"],
+        ["5. What is the value of 0.51345 in vulgar fraction?"],
+        ["6. Express the number 6.195 as a vulgar fraction.", ["$6\\frac{44}{225}$", "$6\\frac{14}{221}$", "$6\\frac{40}{225}$", "$6\\frac{44}{221}$"], 0],
+        ["7. Find the value of $\\sqrt{2.77}$?", ["1.6", "1.8", "1.55", "1.66"], 3],
+        ["8. Simplify: $\\sqrt[3]{0.037}$"],
+        ["9. If $0.372=\\frac{x}{y}$, where x and y are co-prime, then what will be the value of $(x+y)$?", ["151", "134", "186", "143"], 0, "RRB Group D-2022"],
+        ["10. a, b and c are three single digit numbers such that $0.abcabcabc...=\\frac{26}{37}$. Find the value of $a+b+c$?", ["9", "11", "8", "7"], 0],
+        ["11. M and N are such integers that $0\\le N\\le9$ and $\\frac{M}{810}=0.\\overline{9N5}$. M + N is equal to?", ["752", "789", "853", "527"], 0],
+        ["12. If $N=0.369369369...$ and $M=0.531531531...$ then what is the value of $\\frac{1}{N}+\\frac{1}{M}$?", ["$\\frac{11100}{2419}$", "$\\frac{111}{100}$", "3162", "$\\frac{2419}{11100}$"], 0],
+        ["13. What is the value of $2.7\\overline{4}+6.4\\overline{7}$?", ["$15\\frac{2}{9}$", "$14\\frac{7}{9}$", "$16\\frac{1}{9}$", "$15\\frac{1}{3}$"], 0],
+        ["14. Express the following into vulgar fraction: $0.64\\overline{1}+0.\\overline{23}$", ["173/198", "173/999", "173/199", "173/99"], 0, "(RRB RPF SI 2024)"],
+        ["15. If $A=0.312, B=0.4\\overline{15}$ & $C=0.30\\overline{9}$, then what is the value of $A+B+C$?", ["1097/1100", "1211/1100", "1043/1100", "1141/1100"], 3],
+        ["16. Find the value of $2.3\\overline{8}\\div0.5\\overline{4}$.", ["$4\\frac{19}{49}$", "$3\\frac{17}{21}$", "$5\\frac{26}{51}$", "$6\\frac{29}{57}$"], 0, "[RRB JE 2024]"],
+        ["17. Let $x = 1.0\\overline{5}\\div\\overline{95}\\times0.4\\overline{09}$ & $y = (0.7\\overline{5}\\div0.2\\overline{26})\\times(5.\\overline{09}\\div1.7)$, then the value of xy is?", ["4.5", "5.4", "0.45", "0.54"], 0, "(ICAR Technician 2022)"],
+        ["18. Simplify: $8.546+5.\\overline{927}=?$"],
+        ["19. Simplify: $2.8\\overline{56}+3.\\overline{74}+5.857\\overline{6}=?$"],
+        ["20. What is $3.\\overline{76}-1.4\\overline{576}$ equal to?", ["2.3100191", "2.3101091", "2.3110091", "2.3110901"], 0],
+        ["21. The value of $22.\\overline{4}+11.5\\overline{67}-33.5\\overline{9}$ is:", ["0.32", "0.412", "0.34", "0.412"], 1],
+        ["22. The value of $1.4\\overline{7}+0.5\\overline{03}-0.3\\overline{9}\\times0.\\overline{8}$ is:", ["0.615", "Option B", "Option C", "0.625"], 3],
+        ["23. How many value of y are possible if $0.x\\overline{yx}+0.z\\overline{yx}=\\frac{164}{99}$?"],
+        ["24. Which of the following options is not a square number?", ["5625", "7225", "3625", "9025"], 2, "(UP Constable 2018)"],
+        ["25. Find the square of these numbers?<br>a) 89<br>b) 114<br>c) 163<br>d) 197<br>e) 291<br>f) 374<br>g) 413<br>h) 837<br>i) 926<br>j) 1116"],
+        ["26. Evaluate $147^{2}$?", ["21629", "21639", "21669", "21609"], 3, "(RRB RPF SI 2024)"],
+        ["27. The value of $1801\\times1801$ is:", ["3423601", "3243601", "2343601", "3243106"], 1],
+        ["28. Let x be the least number which when subtracted from 10424 gives a perfect square number. What is the least number by which x should be multiplied to get a perfect square?", ["3", "6", "5", "2"], 2],
+        ["29. A 4-digit number of the form aabb is a perfect square. What is the value of a - b?", ["3", "2", "4", "1"], 0],
+        ["30. If a 5-digit number in the form xxyxx is a perfect square then find value of $x+y+x*y$?", ["49", "51", "48", "50"], 0],
+        ["31. Find?<br>A] $\\sqrt{5329}$<br>B] $\\sqrt{34596}$<br>C] $\\sqrt{58081}$<br>D] $\\sqrt{205209}$<br>E] $\\sqrt{719104}$"],
+        ["32. What is the square root of 735.4944?", ["27.12", "32.12", "37.14", "29.14"], 0],
+        ["33. Find the square root of 645.8 correct to two decimal places.", ["26.08", "25.84", "25.41", "26.40"], 2, "(CISF HCM 2023)"],
+        ["34. The square root of which of the following is a rational number?", ["6250.49", "1250.49", "1354.24", "5768.28"], 2],
+        ["35. The square root of which of the following is a rational number?", ["304704", "524.176", "344.96", "19.4482"], 0],
+        ["36. If square of a number contains 17 digits, then how many digits will it have?", ["7", "8", "9", "10"], 2],
+        ["37. If a perfect square of a number contains 22 digits, then how many digits will it have?", ["12", "11", "9", "10"], 1],
+        ["38. How many natural numbers are there between $\\sqrt{261}$ and $\\sqrt{45109}$?", ["144", "168", "196", "195"], 0],
+        ["39. A General of an Army wants to create a formation of square from 36562 army men. After arrangement, he found some army men remained unused. Find the remaining number of men.", ["36", "65", "81", "97"], 2],
+        ["40. Find cube root?<br>A] $\\sqrt[3]{-17576}$<br>B] $\\sqrt[3]{493039}$<br>C] $\\sqrt[3]{1771561}$<br>D] $\\sqrt[3]{681472}$<br>E] $\\sqrt[3]{1225043}$<br>F] $\\sqrt[3]{9663597}$"],
+        ["41. If $(584)^{2}=341056$, then the value of square root of 34.1056 is?", ["0.0584", "0.000584", "0.584", "5.84"], 3, "(RRB ALP 2024)"],
+        ["42. Find the value of $172.2896\\times10^{-5}$.", ["0.001722896", "0.01722896", "1722896", "0.1722896"], 0],
+        ["43. If $\\frac{1}{4.263}=0.2346$, find the value of $\\frac{1}{0.0004263}$.", ["4.263", "2.346", "2346", "4263"], 2],
+        ["44. $\\sqrt{\\frac{(0.003)^{2}+(0.021)^{2}+(0.0065)^{2}}{(0.003)^{2}+(0.021)^{2}+(0.0065)^{2}}}=?$", ["0.1", "10", "$10^{2}$", "$10^{3}$"], 1],
+        ["45. Find the value of $\\frac{(0.01)^{3}+(0.22)^{3}+(0.333)^{3}+(0.4444)^{3}}{(0.001)^{3}+(0.022)^{3}+(0.0333)^{3}+(0.04444)^{3}}$", ["500", "750", "1250", "1000"], 3, "RRB NTPC 2021"],
+        ["46. Evaluate: $(0.05^{3}+0.01^{3})\\div(0.25^{3}+0.05^{3})$", ["0.008", "0.004", "0.006", "0.002"], 0],
+        ["47. Find the value of $(625)^{0.07}\\times(625)^{0.18}$.", ["25", "625", "5", "125"], 2],
+        ["48. Evaluate: $\\sqrt[3]{-125}+\\sqrt[3]{0.008}+\\sqrt[3]{0.343}-\\sqrt[3]{-0.009261}$", ["-4.31", "-5.51", "25.1", "0.21"], 0],
+        ["49. If $\\sqrt{1521}=39$, then find the value of $\\sqrt{15.21}+\\sqrt{0.1521}+\\sqrt{0.001521}+\\sqrt{0.00001521}+\\sqrt{0.0000001521}$ up to two places of decimals?", ["4.11", "4.33", "4.77", "4.55"], 1, "DSSSB HEAD CLERK 2022"],
+        ["50. Given that $\\sqrt{19}=4.358$ and $\\sqrt{190}=13.78$, then the value of $\\sqrt{1.9}+\\sqrt{1900}+\\sqrt{0.019}$ will be equal to?", ["43.0142", "45.0158", "46.0186", "48.0542"], 1],
+        ["51. If $17.2506=4A+\\frac{7}{B}+2C+\\frac{5}{D}+6E$, then $5A+3B+6C+D+3E=?$", ["53.6003", "53.6012", "153.6003", "213.003"], 2],
+        ["52. How many digits will be there after the decimal point in the product of 0.325 and 1.0302?", ["8", "7", "5", "6"], 3, "(DP CONSTABLE 2023)"],
+        ["53. When 63558 is divided by 321, the quotient is 198. What will be the quotient when 6.3558 is divided by 0.0198?", ["3.21", "321", "32.1", "3210"], 1, "UP POLICE ASSISTANT OPERATOR 2024"],
+        ["54. If $16.5\\times35.5=585.75$ then find the value of $58.575\\div0.165$.", ["355", "35.5", "3.55", "0.355"], 0, "UP POLICE ASSISTANT OPERATOR 2024"],
+        ["55. $331\\times226=74806$. What will be the value of $3.31\\times0.226$?", ["0.74806", "7.4806", "0.074806", "74.806"], 0, "RRB NTPC 2021"],
+        ["56. Simplify: $1+2+3+...+999+1000+999+...+2+1$", ["999000", "1000000", "999999", "990000"], 1],
+        ["57. Simplify: $\\sqrt{1+2+3+...+78+79+78+...+2+1}=?$", ["78", "6084", "79", "6241"], 2],
+        ["58. $\\sqrt{1+2+3+...+(2N-2)+(2N-1)+2N+(2N-1)+(2N-2)+...+2+1} = 90$, Find the value of $N^{2}$.", ["1600", "2025", "2500", "8100"], 1],
+        ["59. (11111... 100times) - (22222... 50times) =?", ["(11111... 100times)", "(11111... 50times)", "(33333... 100times)", "(33333... 50times)"], 3],
+        ["60. If x=111...1 (20 digits), y=333...3 (10 digits) and z=222...2 (10 digits), then what is $\\frac{x-y^{2}}{z}$ equal to?", ["1/2", "1", "2", "3"], 1],
+        ["61. $(6666666...100~times)^{2}+(888888...100~times)=?$", ["(444...200 times)", "(2222...200 times)", "(44444...100 times)", "(55555...100 times)"], 0],
+        ["62. If N= 1+11+111+1111+...+111111111, then what is the sum of the digits of N?", ["45", "40", "50", "None"], 0],
+        ["63. $\\sqrt{121}+\\sqrt{12321}+...+\\sqrt{1234567654321}=?$", ["111111", "1111111", "123456", "1234567"], 1],
+        ["64. $\\sqrt{N}=123456788$. Find the value of N.", ["123456787654321", "1234567654321", "12345654321", "None"], 3],
+        ["65. The value of $596\\times604$ is:", ["364199", "366958", "356822", "359984"], 3],
+        ["66. Find the value of $98.2^{2}-88.2^{2}$.", ["186.4", "1864", "1846", "100"], 1],
+        ["67. Simplify the expression $((82\\times82)-(18\\times18))^{0.5}$", ["100", "20", "40", "80"], 3],
+        ["68. The value of $\\frac{18.43\\times18.43-6.57\\times6.57}{11.86}$ is:", ["23.62", "25", "26", "24.12"], 1],
+        ["69. If $A=\\frac{58^{2}-25^{2}}{46^{2}-37^{2}}$, $B=\\frac{26^{2}-15^{2}}{56^{2}-15^{2}}$ then the value of $\\frac{1}{B}-\\frac{20}{A}$ is:", ["2", "0", "1", "-1"], 1, "MAINS 2023"],
+        ["70. What is the value of $(2^{2}+1)(2^{4}+1)(2^{8}+1)(2^{16}+1) ... (2^{128}+1)$?", ["$2^{256}-1$", "$\\frac{2^{256}-1}{3}$", "$2^{128}-1$", "$\\frac{2^{256}+1}{3}$"], 1],
+        ["71. The value of $\\frac{0.0203\\times2.92}{0.7\\times0.0365\\times2.9}\\div\\frac{(12.12)^{2}-(8.12)^{2}}{(0.25)^{2}+(0.25)(19.99)}$ is:", ["0.05", "0.5", "0.1", "0.01"], 0],
+        ["72. The value of $\\frac{1}{4}+\\frac{[(20.35)^{2}-(8.35)^{2}]\\times0.0175}{(1.05)^{2}+(1.05)(27.65)}$ is:", ["7/20", "9/20", "3/20", "7/10"], 1],
+        ["73. The value of $\\frac{48.3\\times(4.95^{2}+4.95\\times13.25)}{[(12.55)^{2}-(5.65)^{2}]\\times19.8}$ is:", ["17.5", "0.175", "1.75", "175"], 2],
+        ["74. If $(x+7957\\times7965)$ is a perfect square, then find the value of x?", ["1", "16", "9", "25"], 1],
+        ["75. Find $\\frac{\\sqrt{4916*4922+9}}{4918*4920+1}$"],
+        ["76. If A=$8289535\\times8289545$, B=$8289534\\times8289546$, C=$8289533\\times8289547$. Find smallest of A, B and C?", ["A", "B", "C", "all are same"], 2],
+        ["77. The value of $(1018)^{2}-1019\\times1017+1015\\times1012-1016\\times1011$ is:", ["1", "4", "3", "5"], 3],
+        ["78. The value of $\\frac{(0.13)^{2}+(0.21)^{2}}{(0.39)^{2}+81(0.07)^{2}}\\div\\frac{(2.4)^{4}+3\\times(11.52)+9}{(2.4)^{6}+6(2.4)^{4}+3\\times(17.28)}$ lies between:", ["0.4 and 0.5", "0.7 and 0.8", "0.5 and 0.6", "0.6 and 0.7"], 3],
+        ["79. Simplify: $(2.19)^{2}+2(2.19)(3.81)+(3.81)^{2}$", ["216", "4", "36", "25"], 2],
+        ["80. Simplify: $(0.14\\times0.14)-(2\\times0.14\\times5.14)+(5.14\\times5.14)$", ["5.18", "4", "16", "25"], 3],
+        ["81. For what value of A, will the expression $(13.56\\times13.56+13.56\\times A+0.04\\times0.04)$ be a perfect square?", ["0.12", "0.04", "0.16", "0.08"], 3],
+        ["82. Simplify $(957+932)^{2}-4\\times957\\times932.$", ["576", "676", "529", "625"], 3],
+        ["83. Find $\\sqrt{98235^{2}+98235+98236}$?", ["98236", "98328", "98765", "98237"], 0],
+        ["84. $\\sqrt{22223^{2}-88888}=?$", ["22222", "22220", "22221", "22223"], 2],
+        ["85. If $a=0.4039$ then $\\sqrt{4a^{2}-4a+1}+5a=$?", ["2.2117", "2.4039", "2.8078", "1.8273"], 0],
+        ["86. Find $3111^{2}+2889^{2}$?", ["18024642", "18024643", "18062445", "None"], 0],
+        ["87. Simplify: $\\frac{(2018)^{2}}{(2017)^{2}+(2019)^{2}-2}=?$", ["1009", "1/2", "1/3", "1/4"], 1],
+        ["88. Simplify: $\\frac{(379+276)^{2}+(379-276)^{2}}{379\\times379+276\\times276}$", ["2", "1", "4", "0"], 0],
+        ["89. $\\frac{[(68.4)^{2}+(31.6)^{2}]}{[(684+316)^{2}+(684-316)^{2}]}$ is:", ["Option A", "1/2", "Option C", "Option D"], 1, "SSC CGL 2023 PRE"],
+        ["90. $\\frac{(326+222)^{2}-(326-222)^{2}}{326\\times222}$", ["16", "4", "3", "12"], 3],
+        ["91. The value of $\\frac{4.669\\times4.669-9\\times(0.777)^{2}}{(4.669)^{2}+(2.331)^{2}+14(0.667)(2.331)}$ is $(1-k)$ where $k=?$", ["0.467", "0.768", "0.647", "0.666"], 3],
+        ["92. The value of $\\frac{325\\times0.325+0.175\\times0.175+25\\times0.00455}{5\\times0.0065\\times3.25-7\\times0.175\\times0.025} \\div \\frac{0.5}{1.5}$ is:", ["3", "2", "7/3", "11/3"], 3],
+        ["93. Simplify the following expression: $0.01+0.68\\times0.68+0.22\\times0.22+0.044+0.136+0.44\\times0.68$", ["0.69", "1", "0.9", "0.8"], 1],
+        ["94. Find the value of: $0.78^{3}+0.22^{3}+3(0.78)(0.22)+1$", ["8", "4", "1", "2"], 1],
+        ["95. Simplify the following expression: $32^{3}-3(32^{2})(12)+3(32)(12^{3})-12^{3}$", ["8000", "4000", "16000", "800"], 0],
+        ["96. If $P=(0.001)+3(0.1)(0.99)+(0.3)(98.01)+(9.9)(98.01)$, then find the value of $P/25$.", ["400", "540", "50", "40"], 3],
+        ["97. Find the value of p so that the expression $(15.97)^{3}+1.4373*p+(0.03)^{3}$ is a perfect cube.", ["0.000027", "4096", "16", "47.91"], 2],
+        ["98. Simplify the following expression: $\\frac{(8.25)^{3}-3\\times(8.25)^{2}\\times0.25+24.75\\times(0.25)^{2}-(0.25)^{3}}{4\\times4\\times4}$", ["8", "6", "4", "2"], 0, "SSC SELECTION POST (PHASE XII) 2024"],
+        ["99. The value of $\\frac{(18^{3}+36(18)^{2}+54(12)^{2}+12^{3})^{\\frac{2}{3}}}{\\sqrt[3]{3375}+\\sqrt[3]{4096}+\\sqrt[3]{2744}}$ is:", ["20", "15", "31", "28"], 0, "IB ACIO GRADE-2 2025"],
+        ["100. Solve $\\frac{(2.45)^{3}+7.35(1.55)^{2}-4.65(2.45)^{2}-(1.55)^{3}}{(2.45)^{2}-2\\times2.45\\times1.55+(1.55)^{2}}$", ["0.8", "0.9", "0.7", "0.6"], 1],
+        ["101. $\\{(3.07)^{3}-(0.07)^{3}-0.63\\times3.07\\}\\div\\{(1.98)^{3}+(0.02)^{3}+1.98\\times0.12\\}=?$", ["3.6", "2.25", "3.125", "3.375"], 3],
+        ["102. $\\frac{(5.4)^{2}+(4.4)^{2}-47.52}{(5.4)^{3}-(4.4)^{3}-71.28}=?$", ["0.21", "1", "12.60", "-1"], 1, "SSC CHSL TIER-1 2022"],
+        ["103. What is the value of $(.91)^{3}+(.09)^{3}/[(.91)^{2}-.0819+(.09)^{2}]$?", ["1", "4", "2", "6"], 0],
+        ["104. Simplify the following: $\\frac{762\\times762\\times762+316\\times316\\times316}{762\\times762-762\\times316+316\\times316}$", ["1064", "1056", "1042", "1078"], 3, "(SSC CGL 2022)"],
+        ["105. The value of $\\frac{427\\times427\\times427+325\\times325\\times325}{42.7\\times42.7+32.5\\times32.5-42.7\\times32.5}$ is:", ["Option A", "752", "7520", "Option D"], 2],
+        ["106. $\\frac{63.5\\times63.5\\times63.5+36.5\\times36.5\\times36.5}{6.35\\times6.35+3.65\\times3.65-6.35\\times3.65}$ is equal to:", ["10,000", "1,00,000", "100", "1,000"], 0],
+        ["107. The value of $\\frac{(0.013)^{3}+(0.007)(0.000049)}{(0.007)^{2}+0.013(0.013-0.007)}$ is:", ["0.06", "0.02", "0.07", "0.04"], 1, "SSC CGL 2023 PRE"],
+        ["108. Evaluate the following: $\\frac{(12.5)^{3}+(7.5)^{3}}{(12.5)^{2}+(7.5)^{2}-12.5\\times7.5}$", ["20", "25", "30", "15"], 0],
+        ["109. The value of $\\frac{27(0.25)^{3}+125(0.05)^{3}}{(0.75)^{2}-0.25\\times0.5}$ is:", ["1", "0.25", "0.75", "0.5"], 0],
+        ["110. $\\frac{8(3.75)^{3}+1}{(7.5)^{2}-6.5}=?$", ["2.75", "4.75", "9.5", "8.5"], 3],
+        ["111. The square root of $\\frac{(0.75)^{3}}{1-0.75}+[0.75+(0.75)^{2}+1]$", ["1", "2", "3", "4"], 1],
+        ["112. The value of $\\frac{146\\times146\\times146-143\\times143\\times143}{146\\times146+143\\times143+146\\times143}$", ["0", "3", "289", "None"], 1, "(SSC CGL 2022)"],
+        ["113. Simplify $\\frac{6.1\\times6.1\\times6.1-1}{6.1\\times6.1+6.1+1}$", ["4.1", "3.1", "6.1", "5.1"], 3, "(DP CONSTABLE 2023)"],
+        ["114. Simplify the given expression: $\\frac{(4.2)^{3}-0.008}{(4.2)^{2}+0.84+0.04}$", ["4", "2", "-2", "-4"], 0, "SSC CHSL 2023 PRE"],
+        ["115. Simplify the given expression: $\\frac{(3.254\\times3.254\\times3.254)-(0.746\\times0.746\\times0.746)}{(3.254\\times3.254)+(0.746\\times0.746)+(3.254\\times0.746)}$", ["2.508", "4.508", "2.146", "3.156"], 0, "(SSC CPO 2023)"],
+        ["116. The value of $\\frac{(157\\times157)+(157\\times133)+(133\\times133)}{(157\\times157\\times157)-(133\\times133\\times133)}$ is:", ["24", "1/290", "290", "1/24"], 3, "(SSC CPO 2023)"],
+        ["117. If $\\frac{(17)^{3}+(7)^{3}}{(17^{2}+7^{2}-k)}=24$ then what is the value of k?", ["119", "128", "24", "109"], 0],
+        ["118. Simplify the given expression: $\\frac{4913+343}{289+49-119}$", ["20", "24", "22", "26"], 1, "SSC CHSL 2023 PRE"],
+        ["119. Find the value of the following expression: $\\frac{(7.03)^{3}-0.027}{(7.03)^{2}+2.109+(0.3)^{2}}$", ["7.06", "7", "7.33", "6.73"], 3],
+        ["120. The value of $\\frac{5.169\\times5.169\\times5.169-64\\times(0.888)^{3}}{(5.169)^{2}+(3.552)^{2}+4(0.888)(5.169)}$?", ["1.323", "1.617", "1.625", "1.815"], 1],
+        ["121. The value of $\\frac{(253)^{3}+(247)^{3}}{25.3\\times25.3-624.91+24.7\\times24.7}$ is $50\\times10^{k}$ where the value of k is:", ["4", "3", "2", "-3"], 1],
+        ["122. The value of $\\frac{83.7\\times83.7+16.3\\times16.3-83.7\\times16.3}{0.837\\times0.837\\times0.837+0.163\\times0.163\\times0.163} \\div 33\\frac{1}{3}$ is?", ["25", "30", "33", "0.3"], 1],
+        ["123. If $\\frac{52.5\\times52.5-2493.75+47.5\\times47.5}{525^{3}+475^{3}} = 10^{-k}$, then find the value of k?", ["3", "4", "5", "6"], 2],
+        ["124. If $A=\\frac{0.216+0.008}{0.36+0.04-0.12}$ and $B=\\frac{0.729-0.027}{0.81+0.09+0.27}$ then find the value of $(A^{2}+B^{2})$?", ["0.8", "1", "2.2", "1.44"], 1],
+        ["125. If $x=\\sqrt[3]{65}$ and $y=4$, find $x+y-\\frac{1}{x^{2}+xy+y^{2}}$?", ["0", "1", "-8", "8"], 1],
+        ["126. Simplify $\\sqrt{\\frac{2021^{3}-2019^{3}-2}{6}}$", ["2022", "2021", "2020", "2019"], 2],
+        ["127. $\\frac{(2002)^{3}-(1002)^{3}-(1000)^{3}}{3\\times1002\\times1000}=?$", ["2003", "2001", "2002", "2004"], 2],
+        ["128. What is the value of $\\frac{\\frac{1}{3} \\cdot \\frac{1}{3} \\cdot \\frac{1}{3} + \\frac{1}{4} \\cdot \\frac{1}{4} \\cdot \\frac{1}{4} - 3 \\cdot \\frac{1}{3} \\cdot \\frac{1}{4} \\cdot \\frac{1}{5} + \\frac{1}{5} \\cdot \\frac{1}{5} \\cdot \\frac{1}{5}}{\\frac{1}{3} \\cdot \\frac{1}{3} + \\frac{1}{4} \\cdot \\frac{1}{4} + \\frac{1}{5} \\cdot \\frac{1}{5} - (\\frac{1}{3} \\cdot \\frac{1}{4} + \\frac{1}{4} \\cdot \\frac{1}{5} + \\frac{1}{5} \\cdot \\frac{1}{3})} = ?$", ["2/3", "3/4", "47/60", "49/60"], 2],
+        ["129. Evaluate $\\frac{(1.2)^3 + (0.8)^3 + (0.7)^3 - 2.016}{1.35[(1.2)^2 + (0.8)^2 + (0.7)^2 - 0.96 - 0.84 - 0.56]} = ?$", ["1/4", "1/2", "1", "2"], 3],
+        ["130. Simplify the expression $\\frac{(2.3)^3 + (15.9)^3 + (3.7)^3 - 3 \\times 2.3 \\times 15.9 \\times 3.7}{(2.3)^2 + (15.9)^2 + (3.7)^2 - 2.3 \\times 15.9 - 15.9 \\times 3.7 - 3.7 \\times 2.3}$", ["17.6", "14.5", "20.9", "21.9"], 3, "SSC SELECTION POST (PHASE XII) 2024"],
+        ["131. The value of $\\frac{[(2.5)^3 + (4.7)^3 + (2.8)^3 - 7.5 \\times 4.7 \\times 2.8]}{[(25)^2 + (47)^2 + (28)^2 - 25 \\times 47 - 47 \\times 28 - 28 \\times 25]} = ?$", ["0.1", "0.001", "1", "0.01"], 0],
+        ["132. Simplify the following expression: $\\frac{(2.01 \\times 2.01 \\times 2.01) + (39.75 \\times 39.75 \\times 39.75) + (28.24 \\times 28.24 \\times 28.24) - 3(2.01 \\times 39.75 \\times 28.24)}{(2.01 \\times 2.01) + (39.75 \\times 39.75) + (28.24 \\times 28.24) - (2.01 \\times 39.75) - (39.75 \\times 28.24) - (28.24 \\times 2.01)}$", ["140", "50", "70", "100"], 2],
+        ["133. Simplify the given expression: $\\frac{(80 \\times 80 \\times 80) + (70 \\times 70 \\times 70) + (50 \\times 50 \\times 50) - 840000}{6400 + 4900 + 2500 - 5600 - 3500 - 4000}$", ["100", "300", "200", "400"], 2, "SSC CHSL 2023 PRE"],
+        ["134. $107 \\times \\frac{1}{2 + \\frac{3}{4 + \\frac{5}{2 + \\frac{1}{3}}}} = ?$ ", ["107", "107/43", "43", "43/107"], 2],
+        ["135. $\\frac{1}{2 - \\frac{1}{3 + \\frac{1}{2 - \\frac{1}{4 + \\frac{1}{2}}}}} = ?$", ["16/57", "57/98", "19/98", "57/16"], 1],
+        ["136. $\\frac{1}{2 - \\frac{1}{3 - \\frac{1}{2 - \\frac{1}{4 - \\frac{1}{2}}}}} = ?$", ["46/29", "29/46", "12/29", "7/29"], 1],
+        ["137. $\\frac{1}{1 + \\frac{3}{1 + \\frac{4}{1 + \\frac{7}{1 + \\frac{1}{3}}}}} = ?$", ["41/116", "116/25", "116/41", "75/41"], 0],
+        ["138. If $x = \\frac{1}{2 + \\frac{3}{4 + \\frac{5}{6 + \\frac{7}{8 + \\frac{9}{10}}}}}$, then which one of the following is correct?", ["0 < x < 0.5", "x = 0.5", "0.5 < x < 1.0", "x > 1.0"], 0, "(CDS-1 2024)"],
+        ["139. If $\\left[4 - \\frac{5}{1 + \\frac{1}{3 + \\frac{1}{2 + \\frac{1}{4}}}}\\right]^{\\text{th}}$ part of a journey takes 10 minutes, then to complete $\\frac{3}{5}^{\\text{th}}$ of that journey, it will take:", ["40 minutes", "45 minutes", "48 minutes", "36 minutes"], 2],
+        ["140. If a, b, c, d are integers such that $\\frac{1}{a+\\frac{1}{b+\\frac{1}{c+\\frac{1}{d}}}} = \\frac{29}{154}$, then $a+b+c+d=?$", ["12", "13", "14", "15"], 2],
+        ["141. If $\\frac{1}{a+\\frac{1}{2b+\\frac{1}{3c+\\frac{1}{d}}}} = \\frac{30}{43}$ then $a+b+c+d=?$", ["3", "4", "5", "6"], 0, "(CDS-1 2024)"],
+        ["142. If $\\frac{1}{a+\\frac{1}{b+\\frac{1}{c+\\frac{1}{d+\\frac{1}{e}}}}} = \\frac{421}{972}$, then what is the value of $a \\times b \\times c \\times d \\times e$?", ["720", "480", "360", "600"], 0, "(CDS-1 2024)"],
+        ["143. If $\\frac{45}{53} = \\frac{1}{a+\\frac{1}{b+\\frac{1}{c-\\frac{2}{5}}}}$, where a, b and c are positive integers, then what is the value of $(4a-b+3c)$?", ["5", "4", "6", "7"], 0],
+        ["144. If $\\frac{1}{x+\\frac{1}{y+\\frac{2}{z+\\frac{1}{4}}}} = \\frac{29}{79}$, where x, y and z are natural numbers, then the value of $(2x+3y-z)$ is:", ["1", "4", "3", "2"], 3],
+        ["145. Evaluate $(1-\\frac{1}{2^{2}})(1-\\frac{1}{3^{2}})(1-\\frac{1}{4^{2}})....(1-\\frac{1}{120^{2}}) = ?$", ["119/240", "119/120", "120/240", "121/240"], 3],
+        ["146. If $(1-\\frac{1}{2^{2}})(1-\\frac{1}{3^{2}})(1-\\frac{1}{4^{2}})....(1-\\frac{1}{N^{2}}) = \\frac{85}{168}$, then the value of N is:", ["84", "82", "81", "80"], 0],
+        ["147. Solve the following: $\\{1-\\frac{1}{37}\\}\\{1-\\frac{2}{37}\\}...\\{1-\\frac{49}{37}\\}$", ["1/111", "0", "3/74", "-19/185"], 1, "RRB NTPC 2021"],
+        ["148. When simplified, the product $(2-\\frac{1}{3})(2-\\frac{3}{5})(2-\\frac{5}{7})...(2-\\frac{997}{999}) = ?$", ["5/999", "5/3", "1001/999", "1001/3"], 3],
+        ["149. Find the value of $\\sqrt{(1+3+5...+93)(1-\\frac{1}{3})(1-\\frac{1}{4})(1-\\frac{1}{5})...(1-\\frac{1}{2209})}$", ["$\\sqrt{2}$", "4", "2", "3"], 0],
+        ["150. Find the value of $999\\frac{1}{7}+999\\frac{2}{7}+999\\frac{3}{7}+...+999\\frac{6}{7}$?", ["5994", "5995", "5997", "5998"], 2],
+        ["151. What is the value of $99\\frac{11}{99}+99\\frac{13}{99}+99\\frac{15}{99}+...+99\\frac{67}{99}$?", ["94220/33", "96220/33", "97120/33", "95120/33"], 3],
+        ["152. What is the value of $2010\\frac{2009}{2010} \\times 2011\\frac{2009}{2010} - 2009\\frac{2009}{2010} \\times 2012\\frac{2009}{2010}$?", ["2010", "2011", "2", "4"], 2],
+        ["153. What is the value of $9\\frac{1}{9}+99\\frac{2}{9}+999\\frac{3}{9}+9999\\frac{4}{9}+99999\\frac{5}{9}+999999\\frac{6}{9}+9999999\\frac{7}{9}+99999999\\frac{8}{9}$?", ["111111106", "111111107", "111111105", "1111111060"], 0],
+        ["154. $\\frac{1}{1 \\times 2} + \\frac{1}{2 \\times 3} + \\frac{1}{3 \\times 4} + ... + \\frac{1}{99 \\times 100} = ?$", ["99/100", "100/101", "1", "98/99"], 0],
+        ["155. If $\\frac{1}{1 \\times 2} + \\frac{1}{2 \\times 3} + \\frac{1}{3 \\times 4} + ... + \\frac{1}{n(n+1)} = \\frac{249}{250}$, then what is the value of n?", ["299", "249", "250", "248"], 1],
+        ["156. $\\frac{1}{3 \\times 7} + \\frac{1}{7 \\times 11} + \\frac{1}{11 \\times 15} + ... + \\frac{1}{899 \\times 903} = ?$", ["21/509", "1/26", "25/301", "29/31"], 2],
+        ["157. If $a_{1}=\\frac{1}{2 \\times 5}, a_{2}=\\frac{1}{5 \\times 8}, a_{3}=\\frac{1}{8 \\times 11}$ then, $a_{1}+a_{2}+a_{3}+...+a_{100}=?$", ["25/151", "30/157", "1/4", "1/5"], 0],
+        ["158. Evaluate $\\frac{1}{7^{2}-3^{2}} + \\frac{1}{13^{2}-3^{2}} + \\frac{1}{19^{2}-3^{2}} + ... + \\frac{1}{49^{2}-3^{2}}$", ["1/26", "3/52", "18/403", "29/31"], 0],
+        ["159. Evaluate series $\\frac{1}{20} + \\frac{1}{30} + \\frac{1}{42} + \\frac{1}{56} + \\frac{1}{72} + \\frac{1}{90} + \\frac{1}{110} + \\frac{1}{132}=?$"],
+        ["160. Evaluate: $\\frac{1}{15} + \\frac{1}{35} + \\frac{1}{63} + \\frac{1}{99} + \\frac{1}{143}$", ["4/39", "7/39", "10/39", "13/39"], 2],
+        ["161. Evaluate series: $\\frac{1}{1+2}+\\frac{1}{1+2+3}+\\frac{1}{1+2+3+4}+....+\\frac{1}{1+2+3+...51}=?$", ["$\\frac{26}{25}$", "$\\frac{25}{26}$", "$\\frac{15}{17}$", "None"], 1],
+        ["162. Find x, if $x+\\frac{x}{1+2}+\\frac{x}{1+2+3}+..........\\frac{x}{1+2+3+...........4041}=4041$", ["2021", "2070", "2650", "2020"], 0],
+        ["163. Evaluate series $\\frac{1}{8}+\\frac{1}{15}+\\frac{1}{24}+\\frac{1}{35}+\\frac{1}{48}+..................+\\frac{1}{528}+\\frac{1}{575}=?$", ["1/3", "481/1200", "255/1024", "163/432"], 1],
+        ["164. What is the sum of $1\\frac{1}{2}+4\\frac{1}{6}+7\\frac{1}{12}+10\\frac{1}{20}$ Upto 20 terms?", ["$12410/21$", "$481/1200$", "$12433/21$", "$11794/21$"], 0],
+        ["165. What is the value of $\\frac{3^{2}+1}{3^{2}-1}+\\frac{5^{2}+1}{5^{2}-1}+\\frac{7^{2}+1}{7^{2}-1}+........................+\\frac{21^{2}+1}{21^{2}-1}?$", ["$112/11$", "$113/11$", "$114/11$", "$115/11$"], 3],
+        ["166. Evaluate $\\frac{1}{3\\times4\\times5}+\\frac{1}{4\\times5\\times6}+\\frac{1}{5\\times6\\times7}+---+\\frac{1}{18\\times19\\times20}$", ["$\\frac{23}{570}$", "$\\frac{21}{570}$", "$\\frac{7}{190}$", "none of these"], 0],
+        ["167. Evaluate $\\frac{1}{1\\times3\\times5}+\\frac{1}{1\\times4}+\\frac{1}{3\\times5\\times7}+\\frac{1}{4\\times7}+\\frac{1}{5\\times7\\times9}+\\frac{1}{7\\times10}+......20~times$", ["6179/15275", "6070/14973", "7191/15174", "5183/16923"], 1],
+        ["168. Evaluate $\\frac{1}{1\\times2\\times3\\times4}+\\frac{1}{2\\times3\\times4\\times5}+................+\\frac{1}{15\\times16\\times17\\times18}=?$", ["815/14688", "815/7344", "713/14688", "713/7344"], 0],
+        ["169. The value of $\\frac{3}{1^{2}\\times2^{2}}+\\frac{5}{2^{2}\\times3^{2}}+\\frac{7}{3^{2}\\times4^{2}}+\\frac{9}{4^{2}\\times5^{2}}+\\cdot\\cdot\\cdot+\\frac{19}{9^{2}\\times10^{2}}$ is:", ["$\\frac{1}{100}$", "$\\frac{99}{100}$", "1", "$\\frac{11}{100}$"], 1],
+        ["170. $\\frac{(4\\times7+2)(6\\times9+2)....(100\\times103+2)}{(5\\times8+2)(7\\times10+2)....(99\\times102+2)}=?$", ["510", "640", "500", "615"], 0],
+["171. Simplify $\\frac{(1+\\frac{27}{1})(1+\\frac{27}{2})(1+\\frac{27}{3})(1+\\frac{27}{4}).........(1+\\frac{27}{49})}{(1+\\frac{49}{1})(1+\\frac{49}{2})(1+\\frac{49}{3})(1+\\frac{49}{4}).........(1+\\frac{49}{27})}$?", ["1", "2", "3", "21"], 0],        ["172. If $\\frac{1}{1^{2}}+\\frac{1}{2^{2}}+\\frac{1}{3^{2}}+\\frac{1}{4^{2}}+----=\\frac{\\pi^{2}}{6}$ Then $\\frac{1}{1^{2}}+\\frac{1}{3^{2}}+\\frac{1}{5^{2}}+...=?$", ["$\\frac{\\pi^{2}}{12}$", "$\\frac{\\pi^{2}}{8}$", "$\\frac{\\pi^{2}}{16}$", "$\\frac{\\pi^{2}}{6}$"], 1],
+        ["173. Evaluate $(\\frac{1}{3}+\\frac{1}{4}+...........\\frac{1}{2009})(1+\\frac{1}{2}+.............+\\frac{1}{2008})-(1+\\frac{1}{3}+\\frac{1}{4}+.........\\frac{1}{2009})(\\frac{1}{2}+\\frac{1}{3}+.........+\\frac{1}{2008})$", ["$\\frac{2007}{4018}$", "$\\frac{-2007}{4018}$", "$\\frac{207}{4018}$", "$\\frac{-6055}{4018}$"], 1],
+        ["174. If the product of three consecutive positive integers is 15600, then the sum of the squares of these integers is?", ["1777", "1785", "1875", "1877"], 3],
+        ["175. What is the value of $\\frac{1996^{2020}+1996^{2019}+1997}{1996^{2019}+1}$?", ["2020", "1997", "1996", "2019"], 3],
+        ["176. If $P=\\frac{96}{95\\times97}$, $Q=\\frac{97}{96\\times98}$ and $R=\\frac{1}{97}$ then which of the following is TRUE?", ["$P<Q<R$", "$R<Q<P$", "$Q<P<R$", "$R<P<Q$"], 1],
+        ["177. On one side of 1.01 km long road, 101 plants are planted at equal distance from each other. What is the total distance between 5 consecutive plants?", ["40 m", "40.4 m", "50 m", "50.5 m"], 1],
+        ["178. If $847\\times385\\times675\\times3025=3^{a}\\times5^{b}\\times7^{c}\\times11^{d}$, then the value of $ab - cd$ is:", ["4", "5", "1", "7"], 1],
+        ["179. If $I=a^{2}+b^{2}+c^{2}$, where a and b are consecutive integers and $c=ab$, then I is:", ["An even number and it is not a square of an integer", "An odd number and it is not a square of an integer", "Square of an even integer", "Square of an odd integer"], 3],
+        ["180. Simplify the following: $3\\frac{1}{7}+2\\frac{2}{9}-1\\frac{4}{63}$", ["$4\\frac{19}{63}$", "$2\\frac{25}{63}$", "$1\\frac{19}{63}$", "$3\\frac{11}{63}$"], 0],
+        ["181. If $(1.25)(1-6.4\\times10^{-5})=1.2496+a$, then a is equal to:", ["0.0016", "0.00016", "0.0032", "0.00032"], 3],
+        ["182. Find the value of the given expression: $[76-\\{90\\div5\\times(24-36\\div3)\\div3\\}]$", ["71.5", "4", "75.5", "77.5"], 1],
+        ["183. The value of $272\\div16+[119\\div\\{1491\\div3(21-13\\times8+4\\times3)\\}]$ is:", ["-9", "0", "8", "11"], 1],
+        ["184. The value of $54\\div16 \\text{ of } 3 \\times [12\\div4 \\text{ of } \\{6\\times3\\div(11-2)\\}]\\div(12\\div8\\times2)$ is:", ["3/4", "9/16", "16/9", "4/3"], 1],
+        ["185. The value of $90\\div20 \\text{ of } 6 \\times [11\\div4 \\text{ of } \\{3\\times2-(3-8)\\}]\\div(9\\div3\\times2)$ is?", ["1/36", "1/32", "9/8", "3/8"], 1],
+        ["186. The value of $9\\times6\\div24+8\\div2 \\text{ of } 5-30\\div4 \\text{ of } 4+27\\times5\\div9$ is:", ["259/8", "647/40", "493/8", "243/8"], 1],
+        ["187. $72\\div8\\times[\\{(57-49)\\div2\\}+\\{(85-60)\\div5\\}-\\{(28-19)\\div3\\}]$ is equal to:", ["56", "46", "54", "60"], 2],
+        ["188. If $540\\div8+930\\div15-k+32\\times5=1104\\div16\\times148\\div37$, then the value of k is?", ["276", "26", "35", "302"], 1, "SSC CHSL 2024"],
+        ["189. Select the correct combination and order of mathematical signs to replace * such that the equation is balanced: $172^{*}86^{*}14^{*}2=30$", ["-, -, +", "\\div, +, -", "\\div, -, x", "\\div, +, x"], 1],
+        ["190. If '+' means 'x', 'x' means '$\\div$', '$\\div$' means '-', '-' means '+', then $47\\div(10\\times5)+(4-5)-6$ is:", ["91", "59", "79", "100"], 0, "SSC CHSL 2024"],
+        ["191. If $x=0.35$ and $y=6/5$, then the value of $x\\times y\\div(100x-30y)\\times(\\frac{y}{2.1})+\\frac{6}{y}$ is ?", ["4.76", "4.67", "6.47", "7.46"], 0],
+        ["192. Which number is larger 1 or $\\frac{23}{93}+\\frac{33}{133}+\\frac{43}{173}+\\frac{53}{213}?$", ["1", "$\\frac{23}{93}+\\frac{33}{133}+\\frac{43}{173}+\\frac{53}{213}$", "Equal", "None"], 0],
+        ["193. Find $\\frac{1}{8}\\div\\frac{1}{8}\\div\\frac{1}{8}\\div\\frac{1}{8}\\div\\frac{1}{8}?$", ["512", "600", "500", "700"], 0],
+        ["194. Simplify $6\\frac{4}{5}\\div[4\\frac{1}{4}\\div\\{5\\frac{1}{3}\\times\\frac{3}{8}+(3\\frac{1}{2}+\\frac{2}{3})\\times\\frac{4}{5}\\}]?$", ["$8\\frac{8}{15}$", "$7\\frac{8}{15}$", "$7\\frac{8}{25}$", "$8\\frac{8}{25}$"], 0],
+        ["195. The value of $[(42\\div6\\times8.35)-\\frac{3}{7}\\text{ of }(\\frac{2}{3}-\\frac{1}{5})+[291\\div(80\\div8)]] \\div \\frac{17.35+\\frac{7}{5}\\text{ of }55-7}{1}$ is:", ["1", "3", "2", "4"], 0],
+        ["196. What is the value of $\\frac{7\\times4\\div8}{5\\times25\\div125}+\\frac{5\\times4\\div8}{8\\times4\\div16}-\\frac{7\\times4\\div2}{8\\times7\\div4}$?", ["4", "13/4", "15/4", "9/2"], 2, "SSC CHSL TIER-1 2022"],
+        ["197. Simplify the following expression: $[\\frac{85}{34}\\times\\frac{1}{18}-\\{(\\frac{46}{69}\\div\\frac{27}{135})-(\\frac{86}{129}\\times\\frac{91}{14})\\}\\text{ of }\\frac{112}{36}]$", ["$3\\frac{1}{5}$", "$3\\frac{3}{4}$", "$3\\frac{1}{2}$", "$3\\frac{1}{4}$"], 1, "SSC CGL 2023 PRE"],
+        ["198. What is the value of $[\\frac{1}{8}+\\{\\frac{1}{6}\\times(\\frac{36}{45}\\div\\frac{24}{25})-(\\frac{12}{21}\\times\\frac{14}{15}\\div\\frac{24}{45})\\}+\\frac{27}{36}]$?", ["$\\frac{1}{27}$", "$\\frac{1}{108}$", "$\\frac{1}{72}$", "$\\frac{1}{36}$"], 2, "MAINS 2023"],
+        ["199. Simplify: $\\frac{6}{5}\\div\\frac{6}{5}\\text{ of }\\frac{6}{5}\\times\\frac{5}{6}+\\frac{9}{4}\\div\\frac{4}{5}\\text{ of }\\frac{15}{2}-\\{8\\frac{5}{9}+(\\frac{4}{3}+\\frac{5}{3}\\text{ of }\\frac{6}{25})\\}$", ["$-9\\frac{9}{40}$", "$-9\\frac{7}{120}$", "$-9\\frac{281}{360}$", "$-8\\frac{281}{360}$"], 1],
+        ["200. The value of $56\\div[12+9\\div3-\\{8+(18 \\text{ of } 2\\div9)-(40\\div5 \\text{ of } 2)\\}]+\\frac{27+\\frac{2}{5}\\text{ of }75}{5+\\frac{2}{3}\\times(58-37)}$ is:", ["8", "11", "-11", "-8"], 1],
+        ["201. Simplify / सरल कीजिए। $6\\frac{4}{5}\\div[4\\frac{1}{4}\\div\\{5\\frac{1}{3}\\times\\frac{3}{8}+(3\\frac{1}{2}+\\frac{2}{3})\\times\\frac{4}{5}\\}]$", ["$8\\frac{8}{15}$", "$8\\frac{8}{25}$", "$7\\frac{8}{25}$", "$7\\frac{8}{15}$"], 0],
+        ["202. Evaluate $720+57\\div19\\times\\frac{1}{3}\\text{ of }\\frac{100}{11}\\text{ of }\\frac{33}{25}-15\\% \\text{ of } 300$", ["191", "157", "127", "147"], 3, "SSC CHSL TIER - 1 2022"],
+        ["203. Simplify the following expression: $\\frac{(12+5-\\frac{48}{16}+71)+(\\frac{72}{26}+6\\times7)\\times[(51+4-13)+(13-12\\times7)]}{232}$", ["$\\frac{-31}{233}$", "$\\frac{31}{232}$", "$\\frac{41}{232}$", "$\\frac{-31}{232}$"], 3, "SSC CGL 2023 PRE"],
+        ["204. What is the value of $\\frac{\\frac{5}{2}+\\frac{2}{5}\\times\\frac{1}{5}-\\frac{3}{5}\\times\\frac{5}{2}}{\\frac{2}{5}+\\frac{1}{2}\\times\\frac{5}{2}-\\frac{25}{4}+\\frac{1}{2}\\times\\frac{1}{5}}$?", ["$\\frac{31}{127}$", "$\\frac{32}{127}$", "$\\frac{28}{125}$", "$\\frac{25}{123}$"], 3],
+        ["205. The value of $25\\div10-(\\frac{7}{4}\\times\\frac{1}{3}) \\text{ of } \\frac{6}{5}+\\frac{14}{3}\\times\\frac{9}{10}+(\\frac{1}{5}\\div\\frac{1}{25})$ is:", ["11", "7", "15", "9"], 0],
+        ["206. The value of $5\\frac{2}{3}\\div1\\frac{2}{3} \\text{ of } 4\\frac{1}{4}-2\\frac{4}{5}+(2\\frac{1}{3}+2\\frac{1}{2}-\\frac{1}{6})\\div2\\frac{1}{3}+5\\frac{1}{3}\\times\\frac{3}{4}\\div2\\frac{2}{3}$ is?", ["$\\frac{3}{2}$", "$\\frac{5}{4}$", "$\\frac{4}{3}$", "$\\frac{7}{6}$"], 1, "ICAR Technician 2022"],
+        ["207. What is the value of $\\frac{\\frac{5}{6}\\text{ of }\\frac{1}{3}\\times\\frac{12}{25}-\\frac{1}{3}\\text{ of }\\frac{5}{6}\\times\\frac{10}{25}}{\\frac{15}{12}\\text{ of }\\frac{1}{6}\\times\\frac{2}{5}+\\frac{3}{8}\\text{ of }\\frac{12}{25}\\times\\frac{5}{6}}$?", ["$-\\frac{3}{8}$", "$-\\frac{3}{25}$", "$-\\frac{8}{25}$", "Option D"], 0, "SSC CHSL TIER - 1 2022"],
+        ["208. What is the simplified value of $\\left(1-\\frac{1}{\\{4-\\frac{2}{[1+\\frac{1}{2+\\frac{1}{3}}]}\\}}\\right) \\times \\frac{15}{16}\\div\\frac{2}{3} \\text{ of } 2\\frac{1}{4}-\\frac{3+4}{3^{3}+4^{3}}$",  ["6/13", "5/13", "13/4", "8/13"], 2],
+        ["209. What is the value of $\\frac{7 \\text{ of } 14 \\div 4}{5 \\times 4 \\div 2} + \\frac{6 \\div 12 \\times 3}{5 \\div 25 \\times 2} + \\frac{15 \\div 5 \\times 6}{5 \\times 15 \\div 6}$?", ["7.64", "7.44", "7.62", "7.22"], 0, "SSC CHSL TIER-1 2022"],
+        ["210. What is the value of $[\\frac{1}{5}+\\{\\frac{1}{7}\\text{ of }(\\frac{25}{42}\\div\\frac{35}{6})-(\\frac{4}{7}\\times\\frac{6}{5}\\div\\frac{54}{63})\\}+\\frac{28}{40}]$?", ["$\\frac{403}{3430}$", "$\\frac{383}{99}$", "$\\frac{393}{3430}$", "$\\frac{490}{3430}$"], 2],
+        ["211. The value of $[\\{(232\\div29 \\text{ of } 2)+77\\times10\\}\\div18]-\\frac{18\\times8\\div4 \\text{ of } 3-4}{2\\times(8-6)+1-2\\times3\\div4 \\text{ of } \\frac{1}{2}}$ is:", ["39", "44", "33", "47"], 0],
+        ["212. The value of $2\\frac{1}{4}\\div1\\frac{1}{4}\\div\\frac{3}{5}\\times\\frac{8}{25}-3\\frac{2}{3}\\div\\frac{11}{15} \\text{ of } \\frac{2}{3}\\times\\frac{1}{10}+1\\frac{1}{2}$ is?", ["4", "$1\\frac{1}{12}$", "$1\\frac{1}{6}$", "$2\\frac{1}{3}$"], 1],
+        ["213. Simplify: $\\frac{\\frac{27}{14}\\times\\frac{24}{7}\\text{ of }\\frac{63}{26}-\\frac{9}{4}}{\\frac{35}{8}\\times\\frac{15}{4}\\text{ of }\\frac{7}{48}+\\frac{5}{16}}\\div\\frac{196}{95}$", ["40/357", "40/343", "-40/343", "-40/243"], 1],
+        ["214. What is the value of $[\\frac{1}{8}+\\{\\frac{1}{6}\\times(\\frac{36}{45}\\div\\frac{24}{25})-(\\frac{12}{21}\\times\\frac{14}{15}\\div\\frac{24}{45})\\}+\\frac{27}{36}]$", ["1/27", "1/108", "1/72", "1/36"], 2, "MAINS 2023"],
+        ["215. The value of $25\\% \\text{ of } 720+57\\div19\\times\\frac{1}{3} \\text{ of } \\frac{100}{11} \\text{ of } \\frac{33}{25}-15\\% \\text{ of } 300$ is:", ["191", "157", "127", "147"], 3, "SSC CHSL TIER - 1 2022"],
+        ["216. The value of $3\\frac{1}{5}\\div4\\frac{1}{2} \\text{ of } 5\\frac{1}{3}+\\frac{1}{8}\\div\\frac{1}{2} \\text{ of } \\frac{1}{4}-\\frac{1}{4}(\\frac{1}{2}\\div\\frac{1}{8}\\times\\frac{1}{4})$ is:", ["$\\frac{53}{60}$", "$\\frac{13}{15}$", "$\\frac{7}{8}$", "$\\frac{3}{4}$"], 0],
+        ["217. The value of $(5\\div2 \\text{ of } \\frac{1}{2})+(5\\frac{1}{4}\\div\\frac{3}{7} \\text{ of } \\frac{1}{2})\\div(5\\frac{1}{9}-7\\frac{7}{8}\\div9\\frac{9}{20})\\times\\frac{11}{21}$ is:", ["$\\frac{35}{24}$", "8", "$\\frac{15}{28}$", "-2"], 1],
+        ["218. The value of $[\\frac{4}{7} \\text{ of } 2\\frac{4}{5}\\times1\\frac{2}{3}-(3\\frac{1}{2}-2\\frac{1}{6})]\\div(3\\frac{1}{5}\\div4\\frac{1}{2} \\text{ of } 5\\frac{1}{3})$ is:", ["10", "$7\\frac{1}{2}$", "15", "$1\\frac{1}{3}$"], 0],
+        ["219. A student was asked to find the value of $9\\frac{4}{9}\\div11\\frac{1}{3} \\text{ of } \\frac{1}{6}+(1\\frac{1}{3}\\times1\\frac{4}{5}\\div\\frac{3}{5})\\times2\\frac{1}{6} \\text{ of } \\frac{2}{3}\\div\\frac{4}{3} \\text{ of } \\frac{2}{3}$. His answer was $19\\frac{1}{4}$. What is the difference between his answer and the correct answer?", ["$7\\frac{3}{4}$", "$7\\frac{1}{2}$", "$6\\frac{2}{3}$", "$6\\frac{1}{3}$"], 0],
+        ["220. The value of $(1\\frac{1}{3}\\div2\\frac{6}{7} \\text{ of } 5\\frac{3}{5})\\div(6\\frac{2}{5}\\div4\\frac{1}{2} \\text{ of } 5\\frac{1}{3})\\times(\\frac{3}{4}\\times2\\frac{2}{3}\\div\\frac{5}{9} \\text{ of } 1\\frac{1}{5})=1+k$, where k lies between:", ["-0.05 and -0.04", "-0.07 and -0.06", "-0.08 and -0.07", "-0.06 and -0.05"], 1],
+        ["221. The value of $\\frac{(1\\frac{1}{9}\\times1\\frac{1}{20}\\div\\frac{21}{36}-\\frac{1}{3})\\div(2\\frac{4}{9}\\div1\\frac{7}{15} \\text{ of } \\frac{3}{5})}{\\frac{1}{5} \\text{ of } \\frac{1}{5}\\div\\frac{1}{125}-\\frac{1}{25}\\div\\frac{1}{5} \\text{ of } \\frac{1}{5}}$ lies between", ["0.1 and 0.15", "0.2 and 0.25", "0.15 and 0.2", "0.25 and 0.3"], 2],
+        ["222. If $A=\\frac{18\\div9\\times4}{15\\div3\\times5}$ and $B=\\frac{18\\div36\\times3+5\\times1-6}{18\\div6\\times20-3\\times4+12}$ then what is the value of (A+B)?", ["137/600", "23/100", "187/600", "197/600"], 3, "SSC CHSL TIER-1 2022"],
+        ["223. If $\\frac{15}{8}+[\\{\\frac{4}{5}\\text{ of }\\frac{5}{12}\\div(1\\frac{1}{15})\\}\\times1\\frac{7}{12}]$ is expressed in the form of a/b where a and b are integers and relatively prime to each other, the value of 4b-a is?", ["313", "225", "164", "189"], 0, "SSC CHSL 2024"],
+        ["224. If $A=\\frac{9}{16}\\div\\frac{25}{36}$, $B=9\\div[(16\\div25)\\div36]$, $C=[9\\div(16\\div25)]\\div36$, $D=(9\\div16)\\div(25\\div36)$ then which of the following is true?", ["B and D are equal", "C and D are equal", "A and B are equal", "A and D are equal"], 3, "SSC CHSL 2024"],
+        ["225. The value of $\\frac{7+8\\times8\\div8 \\text{ of } 8+8\\div8\\times4 \\text{ of } 4}{4\\div4 \\text{ of } 4+4\\times4\\div4-4\\div4 \\text{ of } 2}$ is:", ["4.6", "8.7", "7.8", "6.4"], 3],
+        ["226. Find the value of 15% of $1.5\\div0.15\\div0.1+0.01$ of $1.1\\times0.5+2.5\\times25$.", ["77.2305", "64.2305", "62.2305", "6.42305"], 3, "SSC CPO Pre 2024"],
+        ["227. Simplify the following: $8.16\\times5.35+17.9-19.5 \\text{ of } \\frac{1}{15}+\\frac{1}{5}$", ["57.426", "60.456", "65.234", "70.225"], 1, "SSC CPO Pre 2024"],
+        ["228. Find the value of $2.54\\times0.4-0.58\\times5.64+2.85\\times3.14-0.84+4.8\\times3.8-7.0938$.", ["21.58", "18.52", "17", "19.42"], 2],
+        ["229. Evaluate $31^{3}+18^{3}-37^{3}+210$.", ["-36810", "-61780", "-45670", "-50230"], 1],
+        ["230. If $28\\times8\\times988\\div\\sqrt{2704}=y+649$, then find y.", ["3617", "3609", "3607", "3608"], 2, "(RRB RPF SI 2024)"],
+        ["231. What is the positive value of the following expression? $\\sqrt{36 \\div 15 \\text{ of } 2 \\text{ of } [25 \\times 4 \\div 4 \\text{ of } \\{29 - (8 - 11) \\div (9 \\times 5 \\div 5 \\text{ of } 3)\\}]}$", ["$1\\frac{5}{6}$", "$1\\frac{1}{5}$", "$2\\frac{4}{5}$", "$2\\frac{3}{5}$"], 1],        ["232. Simplify the following: $81^{\\frac{3}{4}}+[(20\\div5 \\text{ of } 3\\times6)+\\{(8\\div24 \\text{ of } 3)\\times4\\}-10\\div5]-(\\frac{1}{32})^{-\\frac{2}{5}}$", ["$24\\frac{1}{4}$", "$21\\frac{1}{9}$", "$27\\frac{4}{5}$", "$29\\frac{4}{9}$"], 3, "SSC CGL 2023 PRE"],
+        ["233. 56% of $4800 - \\{(9^{3} \\times 8) \\div \\sqrt{6561}\\} - 48\\% \\text{ of } (81 \\div 8) = ?$", ["2612.14", "2611.86", "2612.86", "2611.14"], 3],        ["234. On simplifying the following expression, we get $\\frac{24\\sqrt{45}-16\\sqrt{20}+\\sqrt{245}-47\\sqrt{5}}{3\\frac{1}{5}+1\\frac{2}{5}-2\\frac{1}{6}-2\\frac{1}{5}-5\\frac{2}{5}+3\\frac{1}{6}}$", ["0", "3", "1", "2"], 0, "(MTS 2023)"],
+        ["235. Evaluate $6.9 - [8.6 - \\{6.5 - (5.4 - \\overline{4.3 - 2})\\}]$", ["1.6", "1.9", "1.8", "1.7"], 3, "(SSC CPO 2023)"],        
+        ["236. Simplify the following $12-[2.06+\\{2.57+(9.91-\\overline{5.09-0.76})\\}]$?", ["2.17", "1.79", "2.79", "1.99"], 1, "(DP CONSTABLE 2023)"],
+        ["237. Simplify the following expression: $9\\frac{1}{5}\\div\\{(16\\frac{1}{5}\\div\\overline{12\\frac{2}{3}-9\\frac{2}{3}})+17\\frac{1}{2} \\text{ of } 3\\frac{1}{21}\\}$", ["139/881", "137/881", "140/881", "138/881"], 3],
+        ["238. The value of $\\frac{96\\div16 \\text{ of } 2-128\\times2\\div32+15 \\text{ of } 4}{\\frac{5}{6} \\text{ of } \\frac{2}{3}(\\frac{1}{3}-\\frac{1}{4}-\\frac{1}{6})}$ is?", ["55/36", "216", "-5/36", "396"], 1],
+        ["239. Solve the following: $\\frac{24 \\div \\frac{3}{8} \\text{ of } (8+2 \\times \\overline{7-3}) + [\\frac{2}{11} \\div \\frac{4}{55} \\div \\{\\frac{5}{8}+\\frac{6}{16}\\}]}{32 \\div 15 - 7 + 75 \\div (6+15 \\div 3+4)}$", ["23/27", "9/2", "11/18", "15/19"], 2],
+        ["240. Let $x = (0.\\overline{47} \\div 0.5\\overline{2}) \\div 2.2\\overline{72}$ & $y = 1\\frac{3}{5} - 1\\frac{2}{9} \\text{ of } 3\\frac{3}{11} \\div 5\\frac{1}{7} \\text{ of } \\frac{7}{9}$, what is the value of $x/y$?", ["1/15", "5/3", "2/3", "3/2"], 2, "(ICAR Technician 2022)"]
+        ];
+
+    const quizData = quizDataRaw.map(item => {
+        if (item.length === 1) return { q: item[0] };
+        return { q: item[0], options: item[1], correct: item[2], exam: item[3] || "" };
+    });
+
+    let currentScore = 0;
+    // Count only questions that have options for auto-grading
+    const totalMCQs = quizData.filter(q => q.options && q.options.length > 0).length;
+    const labels = ["A. ", "B. ", "C. ", "D. ", "E. ", "F. ", "G. ", "H. ", "I. ", "J. "];
+
+    const quizListElement = document.getElementById("quiz-list");
+    document.getElementById("total-score").innerText = totalMCQs;
+
+    quizData.forEach((data, qIndex) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+
+        const questionText = document.createElement("h3");
+        questionText.className = "question-text";
+        
+        let cleanedQText = data.q.replace(/\//gi, '');
+        
+        if (data.exam) {
+            questionText.innerHTML = `${cleanedQText} <span class="exam-tag">${data.exam}</span>`;
+        } else {
+            questionText.innerHTML = cleanedQText;
+        }
+        
+        card.appendChild(questionText);
+
+        // Render MCQ options if they exist
+        if (data.options && data.options.length > 0) {
+            const optionsGrid = document.createElement("div");
+            optionsGrid.className = "options-grid";
+
+            const feedbackBox = document.createElement("div");
+            feedbackBox.className = "feedback-box";
+
+            data.options.forEach((optionText, oIndex) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerHTML = labels[oIndex] + optionText;
+
+                btn.onclick = () => handleAnswer(btn, oIndex, data.correct, optionsGrid, feedbackBox, data);
+                
+                optionsGrid.appendChild(btn);
+            });
+
+            card.appendChild(optionsGrid);
+            card.appendChild(feedbackBox);
+        } else {
+            // Render text input for subjective questions
+            const inputField = document.createElement("input");
+            inputField.type = "text";
+            inputField.className = "subjective-box";
+            inputField.placeholder = "Type your answer here... (Self Practice)";
+            card.appendChild(inputField);
+        }
+
+        quizListElement.appendChild(card);
+    });
+
+    if (window.MathJax) {
+        MathJax.typesetPromise();
+    }
+
+    function handleAnswer(selectedBtn, selectedIndex, correctIndex, optionsGrid, feedbackBox, data) {
+        const allButtons = optionsGrid.querySelectorAll(".option-btn");
+
+        allButtons.forEach(btn => btn.disabled = true);
+
+        if (selectedIndex === correctIndex) {
+            selectedBtn.classList.add("correct");
+            currentScore++;
+            feedbackBox.innerText = `Correct!`;
+        } else {
+            selectedBtn.classList.add("wrong");
+            allButtons[correctIndex].classList.add("correct");
+            feedbackBox.innerText = `Incorrect. The correct answer is Option ${labels[correctIndex].trim()}`;
+            feedbackBox.style.color = "#991b1b";
+            feedbackBox.style.backgroundColor = "#fee2e2";
+        }
+
+        feedbackBox.style.display = "block";
+    }
+
+    function showFinalScore() {
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("final-score").innerText = currentScore;
+        document.getElementById("final-score-container").style.display = "block";
+        
+        document.getElementById("final-score-container").scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+</script>
+
+</body>
+</html>
